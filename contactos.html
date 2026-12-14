@@ -28,7 +28,8 @@
       <h1 class="section-title">Contact</h1>
       <p class="lead">
         Tell me about your project and I'll get back to you, usually within a
-        day.
+        day. Prefer to talk it through?
+        <a href="#meeting">Request a meeting</a>.
       </p>
 
       <div class="contact-grid">
@@ -77,6 +78,76 @@
           </div>
         </div>
       </div>
+
+      <section id="meeting" class="meeting" aria-labelledby="meeting-title">
+        <h2 id="meeting-title" class="section-title">Request a meeting</h2>
+        <p class="lead">
+          Meetings are video calls. Pick a day and a time that suit you and
+          send the request. Nothing is booked yet: I review each request and
+          reply by email, either with a calendar invite and the video link, or
+          with another time if that one doesn't work.
+        </p>
+
+        <form
+          id="meetingForm"
+          class="meeting-form"
+          action="https://formsubmit.co/fernandosantosav135@gmail.com"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" value="Meeting request to approve — SrNando Company site" />
+          <input type="hidden" name="Format" value="Video call" />
+          <input type="hidden" name="Status" value="Awaiting your approval" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="Requester time" id="mt-local" />
+          <input type="hidden" name="Requester time zone" id="mt-zone" />
+
+          <div class="meeting-when">
+            <fieldset>
+              <legend>Day</legend>
+              <div class="day-strip" id="dayStrip"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Time <span class="legend-note">(Lisbon)</span></legend>
+              <p class="zone-note" id="zoneNote" hidden></p>
+              <div class="slot-grid" id="slotGrid"></div>
+            </fieldset>
+
+            <noscript>
+              <label for="mt-fallback">Preferred day and time (Lisbon)</label>
+              <input type="text" id="mt-fallback" name="Preferred day and time" required />
+            </noscript>
+          </div>
+
+          <div class="meeting-details form-card">
+            <fieldset>
+              <legend>How long?</legend>
+              <div class="pill-row">
+                <label class="pill"><input type="radio" name="Duration" value="15 min" data-min="15" /><span>15 min</span></label>
+                <label class="pill"><input type="radio" name="Duration" value="30 min" data-min="30" checked /><span>30 min</span></label>
+                <label class="pill"><input type="radio" name="Duration" value="45 min" data-min="45" /><span>45 min</span></label>
+              </div>
+            </fieldset>
+
+            <label for="mt-name">Name</label>
+            <input type="text" id="mt-name" name="Name" autocomplete="name" required />
+
+            <label for="mt-email">Email</label>
+            <input type="email" id="mt-email" name="Email" autocomplete="email" required />
+
+            <label for="mt-topic">What would you like to discuss?</label>
+            <textarea id="mt-topic" name="Topic" placeholder="A line or two is enough: the project, the problem, or the question."></textarea>
+
+            <p class="meeting-summary" id="meetingSummary" aria-live="polite">Pick a day and a time.</p>
+            <button type="submit" class="btn">Send meeting request</button>
+            <p class="meeting-note">
+              The time is only held once I approve it. You'll get an email
+              either way, usually within a day.
+            </p>
+          </div>
+        </form>
+      </section>
     </main>
 
     <footer>
@@ -88,5 +159,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="meeting.js"></script>
   </body>
 </html>
