@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c1c1c" />
     <link rel="stylesheet" href="index.css" />
     <link rel="stylesheet" href="docs.css" />
     <title>Accident Report — Project Details | SrNando Company</title>
@@ -12,9 +13,10 @@
     />
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
       <a href="index.html"
-        ><img src="img/logo.png" alt="SrNando Company" class="logo"
+        ><img src="img/logo.png" alt="SrNando Company" class="logo" width="85" height="56"
       /></a>
       <nav>
         <ul>
@@ -30,7 +32,7 @@
       </nav>
     </header>
 
-    <section class="doc-hero">
+    <section class="doc-hero" id="content">
       <div class="doc-hero-inner">
         <span class="eyebrow">Portfolio · Accident Report</span>
         <h1>What's under the hood — explained so anyone can follow</h1>
@@ -76,22 +78,22 @@
       <div class="arch" role="img" aria-label="Architecture: client app to Caddy web server to Node API to MariaDB database and file storage">
         <div class="arch-node">
           <small>Client</small>
-          <h4>React Native + Expo</h4>
+          <h3>React Native + Expo</h3>
           <p>The screens people use. Same code runs as a website and as an Android app.</p>
         </div>
         <div class="arch-node">
           <small>Edge</small>
-          <h4>Caddy</h4>
+          <h3>Caddy</h3>
           <p>Serves the website, forwards <span class="mono">/api</span> calls, and handles HTTPS certificates automatically.</p>
         </div>
         <div class="arch-node">
           <small>Server</small>
-          <h4>Node.js + Express API</h4>
+          <h3>Node.js + Express API</h3>
           <p>Checks who you are, what you may do, then reads or writes data. Generates documents.</p>
         </div>
         <div class="arch-node">
           <small>Storage</small>
-          <h4>MariaDB + uploads</h4>
+          <h3>MariaDB + uploads</h3>
           <p>Relational database for records; a persistent volume for photos and documents.</p>
         </div>
       </div>
@@ -181,15 +183,15 @@
       <div class="glossary-tools">
         <input type="search" id="term-search" placeholder="Search terms… (e.g. JWT, Docker, multi-tenant)" aria-label="Search glossary" />
         <div class="chips" id="chips">
-          <button class="chip active" data-cat="all">All</button>
-          <button class="chip" data-cat="Front end">Front end</button>
-          <button class="chip" data-cat="Back end">Back end</button>
-          <button class="chip" data-cat="Data">Data</button>
-          <button class="chip" data-cat="Security">Security</button>
-          <button class="chip" data-cat="DevOps">DevOps</button>
-          <button class="chip" data-cat="Documents">Documents</button>
-          <button class="chip" data-cat="Domain">Domain</button>
-          <button class="chip" data-cat="Other projects">Other projects</button>
+          <button type="button" class="chip active" aria-pressed="true" data-cat="all">All</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Front end">Front end</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Back end">Back end</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Data">Data</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Security">Security</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="DevOps">DevOps</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Documents">Documents</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Domain">Domain</button>
+          <button type="button" class="chip" aria-pressed="false" data-cat="Other projects">Other projects</button>
         </div>
         <div class="result-count" id="result-count" aria-live="polite"></div>
       </div>
@@ -510,6 +512,7 @@
       </p>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
     <script>
       // Glossary: live search + category filter (works without JS as a plain list)
@@ -530,19 +533,26 @@
             c.hidden = !(okCat && okQ);
             if (!c.hidden) shown++;
           });
-          count.textContent = shown + " of " + cards.length + " terms";
+          count.textContent = window.i18n
+            ? i18n.t(shown + " of " + cards.length + " terms", shown + " de " + cards.length + " termos")
+            : shown + " of " + cards.length + " terms";
           none.style.display = shown ? "none" : "block";
         }
 
         chips.forEach(function (chip) {
           chip.addEventListener("click", function () {
-            chips.forEach(function (c) { c.classList.remove("active"); });
+            chips.forEach(function (c) {
+              c.classList.remove("active");
+              c.setAttribute("aria-pressed", "false");
+            });
             chip.classList.add("active");
+            chip.setAttribute("aria-pressed", "true");
             cat = chip.getAttribute("data-cat");
             apply();
           });
         });
         input.addEventListener("input", apply);
+        document.addEventListener("i18n:change", apply);
         apply();
       })();
     </script>

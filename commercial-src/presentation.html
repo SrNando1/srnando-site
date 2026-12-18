@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<title>Accident Report — Apresentação comercial</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --y:#fcd95a; --y2:#f3c63a; --r:#e8212b; --dark:#1c1c1c; --dark2:#2a2a2a; --gold:#cda01e; --muted:#5c5c5c; --paper:#fff; --soft:#f6f3e8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 64px 72px 70px; background: var(--paper); }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide.dark { background: var(--dark); color: #fff; }
+  .slide.soft { background: var(--soft); }
+
+  /* common bits */
+  .kicker { color: var(--r); font-weight: 800; letter-spacing: 3px; font-size: 15px; text-transform: uppercase; margin-bottom: 14px; }
+  .dark .kicker { color: var(--y); }
+  h2 { font-size: 44px; line-height: 1.12; font-weight: 800; max-width: 1020px; }
+  h2 em { font-style: normal; color: var(--r); }
+  .dark h2 em { color: var(--y); }
+  .lead { font-size: 21px; color: var(--muted); max-width: 900px; margin-top: 16px; line-height: 1.45; }
+  .dark .lead { color: #cfcfcf; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8a8a8a; }
+  .foot img { height: 24px; }
+  .dark .foot { color: #8a8a8a; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: linear-gradient(var(--y), var(--r)); }
+
+  /* cover */
+  .cover { background: radial-gradient(circle at 78% 46%, #ffe680 0%, var(--y) 38%, var(--y2) 100%); padding: 0; }
+  .cover .tri { position: absolute; right: -130px; top: 70px; width: 0; height: 0; border-left: 330px solid transparent; border-right: 330px solid transparent; border-bottom: 570px solid rgba(232,33,43,.10); }
+  .cover .logo { position: absolute; right: 150px; top: 130px; width: 400px; height: 400px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 14px rgba(255,255,255,.5), 0 26px 50px rgba(0,0,0,.28); }
+  .cover .logo img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+  .cover .txt { position: absolute; left: 80px; top: 150px; width: 640px; }
+  .cover .pill { display: inline-block; background: var(--r); color: #fff; font-weight: 800; letter-spacing: 3px; font-size: 14px; padding: 8px 20px; border-radius: 30px; text-transform: uppercase; }
+  .cover h1 { font-size: 84px; line-height: 1; margin: 26px 0 18px; font-weight: 800; }
+  .cover .line { width: 130px; height: 8px; background: var(--r); border-radius: 4px; margin-bottom: 22px; }
+  .cover p { font-size: 25px; line-height: 1.4; color: #3a3210; max-width: 600px; }
+  .cover .band { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: var(--dark); border-top: 6px solid var(--r); display: flex; align-items: center; justify-content: space-between; padding: 0 72px; color: #ccc; font-size: 16px; }
+  .cover .band img { height: 56px; }
+  .cover .band b { color: #fff; }
+
+  /* cards */
+  .grid { display: grid; gap: 22px; margin-top: 36px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: #fff; border: 1px solid #e5e0cc; border-top: 6px solid var(--y2); border-radius: 12px; padding: 22px 24px; }
+  .soft .card { border-color: #e1dbbd; }
+  .card h3 { font-size: 22px; margin-bottom: 8px; line-height: 1.2; }
+  .card p, .card li { font-size: 18px; color: var(--muted); line-height: 1.42; }
+  .card ul { list-style: none; }
+  .card li { padding-left: 20px; position: relative; margin-bottom: 6px; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--r); }
+  .card.red { border-top-color: var(--r); }
+  .num { width: 46px; height: 46px; border-radius: 50%; background: var(--y2); color: var(--dark); font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .dark .card { background: var(--dark2); border-color: #3a3a3a; border-top-color: var(--y2); }
+  .dark .card p, .dark .card li { color: #cfcfcf; }
+  .dark .card h3 { color: #fff; }
+
+  /* flow */
+  .flow { display: flex; gap: 14px; margin-top: 44px; align-items: stretch; }
+  .step { flex: 1; background: #fff; border: 2px solid var(--dark); border-radius: 14px; padding: 22px 18px; position: relative; }
+  .step:not(:last-child)::after { content: "›"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); font-size: 40px; font-weight: 800; color: var(--r); background: var(--soft); line-height: 1; width: 22px; text-align: center; z-index: 2; }
+  .step .n { color: var(--r); font-weight: 800; font-size: 15px; letter-spacing: 2px; }
+  .step h3 { font-size: 22px; margin: 6px 0 8px; }
+  .step p { font-size: 16px; color: var(--muted); line-height: 1.4; }
+  .step.hl { background: var(--y); border-color: var(--dark); } .step.hl p { color: #3a3210; }
+
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .chip { background: #fff; border: 2px solid var(--dark); border-radius: 30px; padding: 8px 18px; font-size: 18px; font-weight: 600; }
+  .chip.y { background: var(--y); }
+  .dark .chip { background: transparent; border-color: var(--y); color: #fff; }
+
+  /* matrix */
+  table.mx { border-collapse: collapse; text-align: center; }
+  table.mx th, table.mx td { width: 88px; height: 70px; border: 4px solid #fff; font-weight: 800; font-size: 20px; }
+  table.mx th { background: var(--dark); color: #fff; font-size: 15px; }
+  .m1{background:#bfe3c4;color:#1c4d24}.m2{background:#f6df8b;color:#5a4a10}.m3{background:#f4b183;color:#6b3410}.m4{background:#e57373;color:#5c0f0f}
+
+  .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 54px; margin-top: 34px; align-items: start; }
+  .tick li { font-size: 22px; color: #333; list-style: none; padding-left: 36px; position: relative; margin-bottom: 14px; line-height: 1.35; }
+  .tick li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--r); color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .dark .tick li { color: #e8e8e8; }
+  .big { font-size: 27px; font-weight: 800; line-height: 1.25; }
+  .note { margin-top: 22px; background: var(--y); border-left: 8px solid var(--r); border-radius: 8px; padding: 16px 22px; font-size: 19px; color: #3a3210; }
+  .dark .note { background: var(--dark2); color: #e8e8e8; border-left-color: var(--y); }
+  .small { font-size: 14px; color: #8a8a8a; margin-top: 10px; }
+  a { color: inherit; text-decoration: none; }
+  .btnlike { display: inline-block; background: var(--r); color: #fff; font-weight: 800; padding: 14px 30px; border-radius: 10px; font-size: 22px; }
+  table.cred { border-collapse: collapse; margin-top: 18px; font-size: 17px; }
+  table.cred td, table.cred th { border-bottom: 1px solid #444; padding: 8px 18px 8px 0; text-align: left; }
+  table.cred th { color: var(--y); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .mono { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="slide cover">
+  <div class="tri"></div>
+  <div class="logo"><img src="AccidentReportIcon.png" alt="Accident Report" /></div>
+  <div class="txt">
+    <span class="pill">Operações na placa · Aviação</span>
+    <h1>Accident Report</h1>
+    <div class="line"></div>
+    <p>Gestão digital de incidentes para operações de apoio em terra: do tablet na viatura ao painel da direção.</p>
+  </div>
+  <div class="band">
+    <img src="srnando-logo.png" alt="SrNando Company" />
+    <div style="text-align:right;line-height:1.5"><b>SrNando Company</b> · Fernando Gonçalves · Lisboa<br />fernandosantosav135@gmail.com</div>
+  </div>
+</section>
+
+<!-- 2 · PROBLEMA -->
+<section class="slide soft">
+  <div class="bar"></div>
+  <div class="kicker">O desafio</div>
+  <h2>Cada incidente na placa deixa um <em>rasto de papel</em> difícil de gerir</h2>
+  <p class="lead">Aeronaves, viaturas de apoio (GSE) e pessoas a circular no mesmo espaço, com pressão de tempo. Quando algo corre mal, o registo ainda costuma depender de papel, folhas de cálculo e e-mails.</p>
+  <div class="grid g4">
+    <div class="card red"><div class="num">1</div><h3>Registo disperso</h3><p>Formulários em papel, fotos em telemóveis pessoais e ficheiros em pastas diferentes.</p></div>
+    <div class="card red"><div class="num">2</div><h3>Dados incompletos</h3><p>Campos esquecidos e descrições diferentes de pessoa para pessoa, difíceis de comparar.</p></div>
+    <div class="card red"><div class="num">3</div><h3>Aprovações lentas</h3><p>Os relatórios esperam nas secretárias e a chefia não vê o que está pendente nem o que é crítico.</p></div>
+    <div class="card red"><div class="num">4</div><h3>Sem visão de padrões</h3><p>Sem estatística fiável, o mesmo tipo de incidente repete-se sem que ninguém o note a tempo.</p></div>
+  </div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>2</span></div>
+</section>
+
+<!-- 3 · SOLUÇÃO -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">A solução</div>
+  <h2>Um único sistema, <em>da placa ao escritório</em></h2>
+  <p class="lead">O Accident Report guia quem investiga, dá aos supervisores um circuito claro de aprovação e transforma cada relatório em informação útil para prevenir o próximo incidente.</p>
+  <div class="flow" style="background:transparent">
+    <div class="step"><div class="n">PASSO 1</div><h3>Ocorrência</h3><p>O operador abre o relatório no telemóvel, tablet ou computador, logo no local.</p></div>
+    <div class="step hl"><div class="n">PASSO 2</div><h3>Relatório guiado</h3><p>Formulário em 6 secções com fotos e documentos anexados. Rascunhos guardados no servidor.</p></div>
+    <div class="step"><div class="n">PASSO 3</div><h3>Aprovação</h3><p>O supervisor revê, aprova ou rejeita com motivo. Os casos críticos aparecem primeiro.</p></div>
+    <div class="step hl"><div class="n">PASSO 4</div><h3>Documento oficial</h3><p>PDF preenchido a partir do modelo, com carimbo de validação, e pacote ZIP com a evidência.</p></div>
+    <div class="step"><div class="n">PASSO 5</div><h3>Análise</h3><p>Estatísticas, pontuação de segurança e medidas de mitigação para a direção.</p></div>
+  </div>
+  <div class="chips" style="margin-top:40px"><span class="chip y">Web</span><span class="chip y">Android</span><span class="chip">Uma só aplicação</span><span class="chip">Sem instalar nada no computador</span></div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>3</span></div>
+</section>
+
+<!-- 4 · NICHO -->
+<section class="slide dark">
+  <div class="bar"></div>
+  <div class="kicker">Feito para a operação aeroportuária</div>
+  <h2>O formulário fala a <em>língua da placa</em></h2>
+  <p class="lead" style="font-size:19px;margin-top:10px">Não é um software genérico de incidentes: a estrutura segue a realidade de quem opera aeronaves e equipamento de apoio em terra.</p>
+  <div class="two" style="margin-top:22px">
+    <div>
+      <div class="big" style="font-size:22px;color:var(--y)">Quem e o quê está envolvido</div>
+      <div class="chips"><span class="chip">Aeronave</span><span class="chip">Viatura (GSE)</span><span class="chip">Pessoa (queda, entalamento…)</span></div>
+      <div class="big" style="font-size:22px;color:var(--y);margin-top:26px">Natureza do dano</div>
+      <div class="chips"><span class="chip">Pessoal</span><span class="chip">Material</span><span class="chip">Ambiental</span></div>
+      <div class="big" style="font-size:22px;color:var(--y);margin-top:26px">Classificação de gravidade</div>
+      <div class="chips"><span class="chip">Evento SIF-P: sim / não / n.a.</span></div>
+    </div>
+    <div>
+    <div class="card" style="padding:26px 28px">
+      <h3 style="font-size:24px">Condutores e pessoas envolvidas</h3>
+      <ul style="margin-top:12px">
+        <li>Condutor A e condutor B, com viatura e empresa</li>
+        <li>Número de empregado e função</li>
+        <li>Categoria da licença ANA</li>
+        <li>Formação válida, tipo de contrato, horário e dia de turno</li>
+        <li>Validade de documentos com histórico de renovações</li>
+        <li>Turnos A / B / C para as chefias</li>
+      </ul>
+    </div>
+    <div class="card red" style="padding:22px 28px;margin-top:20px">
+      <h3 style="font-size:22px">Equipamento de apoio em terra (GSE)</h3>
+      <p style="margin-top:6px;font-size:17px">Viaturas da empresa escolhidas por matrícula no início do relatório: tratores, escadas, tapetes, GPU, abastecedores, catering, autocarros.</p>
+    </div>
+    </div>
+  </div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>4</span></div>
+</section>
+
+<!-- 5 · PERFIS -->
+<section class="slide soft">
+  <div class="bar"></div>
+  <div class="kicker">Cada pessoa vê o que precisa</div>
+  <h2>Três perfis, um <em>circuito claro</em></h2>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="card"><div class="num">OP</div><h3>Operador</h3><ul><li>Escolhe a viatura e abre o relatório</li><li>Preenche as 6 secções e anexa fotos e documentos</li><li>Guarda rascunhos e continua noutro dispositivo</li><li>Consulta os seus relatórios concluídos</li></ul></div>
+    <div class="card"><div class="num">SUP</div><h3>Supervisor</h3><ul><li>Escolhe o turno (A, B ou C)</li><li>Aprova ou rejeita (o motivo é obrigatório)</li><li>Alertas críticos em destaque</li><li>Desempenho da equipa ao longo do tempo</li></ul></div>
+    <div class="card"><div class="num">ADM</div><h3>Administrador</h3><ul><li>Painel de estatísticas e gráficos</li><li>Utilizadores, empregados e viaturas</li><li>Biblioteca de medidas de mitigação</li><li>Exportação de tabelas e da base de dados</li></ul></div>
+  </div>
+  <div class="note">Os acessos são verificados em cada ação: ao desativar um utilizador, o efeito é imediato, mesmo que tenha a sessão aberta.</div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>5</span></div>
+</section>
+
+<!-- 6 · FUNCIONALIDADES -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Funcionalidades</div>
+  <h2>Tudo o que uma investigação <em>precisa</em></h2>
+  <div class="grid g3" style="margin-top:44px">
+    <div class="card"><h3>Formulário guiado em 6 secções</h3><p>Resumo, detalhes, ações, causa raiz, caracterização e conclusão. Cada secção fica verde quando está completa.</p></div>
+    <div class="card"><h3>Análise de causa raiz</h3><p>Tipo, categoria e subcategoria da causa, mais os fatores contributivos descritos pelo investigador.</p></div>
+    <div class="card"><h3>Evidência organizada</h3><p>Fotografias e documentos anexados por categoria: documentação dos envolvidos, notificação interna, registo fotográfico, declaração amigável.</p></div>
+    <div class="card red"><h3>Matriz de risco 1–25</h3><p>Gravidade × frequência dá um nível de risco. Os pendentes de nível 15 ou mais entram nos alertas críticos.</p></div>
+    <div class="card red"><h3>Aprovação com carimbo</h3><p>O PDF aprovado recebe o carimbo «Validated by / Referenced / Reported by».</p></div>
+    <div class="card red"><h3>Medidas de mitigação</h3><p>Biblioteca partilhada que cresce com o uso, com a frequência de cada medida por empregador.</p></div>
+  </div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>6</span></div>
+</section>
+
+<!-- 7 · RISCO E DADOS -->
+<section class="slide dark">
+  <div class="bar"></div>
+  <div class="kicker">Prevenção com base em dados</div>
+  <h2>De relatórios soltos a <em>informação para decidir</em></h2>
+  <div class="two">
+    <div>
+      <table class="mx">
+        <tr><th></th><th>F1</th><th>F2</th><th>F3</th><th>F4</th><th>F5</th></tr>
+        <tr><th>G1</th><td class="m1">1</td><td class="m1">2</td><td class="m1">3</td><td class="m1">4</td><td class="m2">5</td></tr>
+        <tr><th>G2</th><td class="m1">2</td><td class="m1">4</td><td class="m2">6</td><td class="m2">8</td><td class="m2">10</td></tr>
+        <tr><th>G3</th><td class="m1">3</td><td class="m2">6</td><td class="m2">9</td><td class="m3">12</td><td class="m3">15</td></tr>
+        <tr><th>G4</th><td class="m1">4</td><td class="m2">8</td><td class="m3">12</td><td class="m3">16</td><td class="m4">20</td></tr>
+        <tr><th>G5</th><td class="m2">5</td><td class="m2">10</td><td class="m3">15</td><td class="m4">20</td><td class="m4">25</td></tr>
+      </table>
+      <p class="small" style="color:#9a9a9a">G = gravidade, F = frequência. Nível de risco = G × F (1 a 25).</p>
+    </div>
+    <div>
+      <ul class="tick">
+        <li>Relatórios por dia e por estado (pendente, aprovado, rejeitado)</li>
+        <li>Distribuição por nível de gravidade</li>
+        <li>Motivos de rejeição e quem valida mais</li>
+        <li>Rascunhos parados há demasiado tempo</li>
+        <li><b>Pontuação de segurança (SMS)</b> por empregado e por região, com ranking dos mais expostos</li>
+        <li>Medidas de mitigação mais repetidas</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>7</span></div>
+</section>
+
+<!-- 8 · DOCUMENTAÇÃO -->
+<section class="slide soft">
+  <div class="bar"></div>
+  <div class="kicker">Documentação</div>
+  <h2>Relatórios prontos a <em>arquivar e a auditar</em></h2>
+  <p class="lead">A evidência fica organizada e rastreável, do primeiro rascunho à aprovação, o que facilita auditorias internas e externas.</p>
+  <div class="grid g4" style="margin-top:34px">
+    <div class="card"><h3>PDF oficial</h3><p>Preenchido automaticamente a partir do modelo da empresa, com carimbo de validação após aprovação.</p></div>
+    <div class="card"><h3>Pacote ZIP</h3><p>O PDF mais todos os anexos em pastas numeradas, num único download.</p></div>
+    <div class="card"><h3>Word editável</h3><p>Versão em .docx para ajustes e partilha interna.</p></div>
+    <div class="card"><h3>Excel</h3><p>Exportação de qualquer tabela ou da base de dados completa, uma folha por tabela, sem dados sensíveis.</p></div>
+  </div>
+  <div class="note">Adaptamos o relatório ao modelo oficial que a sua empresa já usa (sob proposta).</div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>8</span></div>
+</section>
+
+<!-- 9 · SEGURANÇA -->
+<section class="slide dark">
+  <div class="bar"></div>
+  <div class="kicker">Segurança e fiabilidade</div>
+  <h2>Dados de incidentes exigem <em>proteção a sério</em></h2>
+  <div class="grid g3" style="margin-top:36px">
+    <div class="card"><h3>Dados isolados por cliente</h3><p>Cada empresa tem os seus utilizadores, dados e ficheiros separados dos de qualquer outra.</p></div>
+    <div class="card"><h3>Acessos por perfil</h3><p>Operador, supervisor e administrador só acedem ao que lhes diz respeito.</p></div>
+    <div class="card"><h3>Palavras-passe protegidas</h3><p>Guardadas com cifragem irreversível. Proteção contra tentativas repetidas de entrada.</p></div>
+    <div class="card"><h3>Ligações cifradas (HTTPS)</h3><p>Todo o tráfego entre a aplicação e o servidor viaja cifrado.</p></div>
+    <div class="card"><h3>Backups cifrados</h3><p>Cópias para um local externo ao servidor, com restauro previsto e testável.</p></div>
+    <div class="card"><h3>Limites por contrato</h3><p>Número de utilizadores e espaço de armazenamento definidos para cada cliente e ajustáveis a pedido.</p></div>
+  </div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>9</span></div>
+</section>
+
+<!-- 10 · ARRANQUE -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Como começamos</div>
+  <h2>Do primeiro contacto à operação em <em>quatro passos</em></h2>
+  <div class="flow" style="margin-top:46px">
+    <div class="step"><div class="n">1</div><h3>Demonstração</h3><p>Mostramos o sistema a funcionar com dados fictícios, com os perfis de operador, supervisor e administrador.</p></div>
+    <div class="step hl"><div class="n">2</div><h3>Configuração</h3><p>Utilizadores, viaturas, empregadores e o modelo de relatório da sua empresa.</p></div>
+    <div class="step"><div class="n">3</div><h3>Formação</h3><p>Sessão com operadores e supervisores, apoiada num manual de utilizador em PDF.</p></div>
+    <div class="step hl"><div class="n">4</div><h3>Arranque e apoio</h3><p>Acompanhamento no início e evolução do sistema com base no vosso feedback.</p></div>
+  </div>
+  <div class="note" style="margin-top:44px">Modelo de subscrição à medida: utilizadores e armazenamento contratados, com aumento a pedido. Prazos e valores sob proposta.</div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>10</span></div>
+</section>
+
+<!-- 11 · CONTACTO -->
+<section class="slide dark" style="padding-top:70px">
+  <div class="bar"></div>
+  <div class="kicker">Veja a funcionar</div>
+  <h2>Experimente a <em>demonstração ao vivo</em></h2>
+  <div class="two" style="margin-top:40px">
+    <div>
+      <p class="lead" style="margin-top:0;font-size:20px">Uma cópia pública com dados totalmente fictícios, separada de qualquer sistema real. Reposta todas as noites.</p>
+      <p style="margin-top:26px"><span class="btnlike">demo.accidentreport.dev</span></p>
+      <table class="cred">
+        <tr><th>Perfil</th><th>Utilizador</th></tr>
+        <tr><td>Operador</td><td class="mono">operator@demo.invalid</td></tr>
+        <tr><td>Supervisor</td><td class="mono">supervisor@demo.invalid</td></tr>
+        <tr><td>Administrador</td><td class="mono">admin@demo.invalid</td></tr>
+      </table>
+      <p class="small">Palavra-passe fornecida em contacto. Não introduza dados reais na demonstração.</p>
+    </div>
+    <div class="card" style="padding:30px 32px">
+      <h3 style="font-size:26px">Vamos falar?</h3>
+      <p style="font-size:19px;margin:10px 0 20px">Marque uma demonstração para a sua operação e receba uma proposta à medida.</p>
+      <img src="srnando-logo.png" alt="SrNando Company" style="height:70px;margin-bottom:16px" />
+      <p style="font-size:20px;color:#fff;font-weight:700">Fernando Gonçalves</p>
+      <p style="font-size:18px">SrNando Company · Lisboa, Portugal</p>
+      <p style="font-size:19px;color:var(--y);margin-top:8px">fernandosantosav135@gmail.com</p>
+    </div>
+  </div>
+  <div class="foot"><span>Accident Report · Apresentação comercial</span><span>11</span></div>
+</section>
+
+</body>
+</html>

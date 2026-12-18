@@ -30,6 +30,7 @@ A deliberately simple static site: **plain HTML, CSS and a few lines of JavaScri
 
 - One stylesheet per page, with shared colours defined as CSS variables
 - `script.js` highlights the current page in the navigation
+- Two languages, Portuguese and English: `i18n.js` adds a PT | EN switch to the navigation and holds the Portuguese of every text. The pages are written in English; the choice is remembered, and a first visit follows the browser's language. When you change an English text in a page, update its entry in `i18n.js` too, or that text stays in English
 - Forms are handled by [FormSubmit](https://formsubmit.co), so there is no backend to maintain
 - Responsive layout
 - Hosted on Vercel
@@ -51,6 +52,7 @@ index.html, portfolio.html, servicos.html, sobre.html,
 contactos.html, budget.html, suggestions.html, community.html
 *.css        one stylesheet per page (index, portfolio, serviços, sobre, contactos, budget)
 script.js    active-link highlighting
+i18n.js      PT | EN switch and the Portuguese translations
 img/         logo, project thumbnails and photos
 ```
 

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Accident Report — User Manual</title>
+<style>
+  /* ===== A4 book, rendered to PDF with headless Edge/Chrome ===== */
+  @page { size: A4; margin: 22mm 18mm 22mm 18mm;
+    @bottom-center { content: counter(page); font: 9pt "Segoe UI", Arial, sans-serif; color: #777; }
+    @bottom-left { content: "SrNando Company · Accident Report User Manual"; font: 8pt "Segoe UI", Arial, sans-serif; color: #999; }
+  }
+  @page :first { margin: 0; @bottom-center { content: none; } @bottom-left { content: none; } }
+  @page cover-less { }
+  :root { --gold:#cda01e; --gold-d:#a8830f; --dark:#1c1c1c; --muted:#666; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.55; color: #333; margin: 0; }
+  a { color: var(--gold-d); text-decoration: none; }
+
+  /* cover — follows the app's identity: yellow disc, red warning triangle */
+  .cover { height: 297mm; width: 210mm; position: relative; overflow: hidden; page-break-after: always;
+    background: radial-gradient(circle at 50% 38%, #ffe680 0%, #fcd95a 45%, #f3c63a 100%); color: var(--dark); }
+  .cover .tri { position: absolute; width: 0; height: 0; opacity: .12; border-left: 120mm solid transparent; border-right: 120mm solid transparent; border-bottom: 208mm solid #e8212b; left: -15mm; top: 70mm; }
+  .cover .logo-wrap { position: absolute; top: 32mm; left: 50%; transform: translateX(-50%); width: 92mm; height: 92mm; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 0 3mm rgba(255,255,255,.55), 0 6mm 14mm rgba(0,0,0,.25); }
+  .cover .logo-wrap img { width: 100%; height: 100%; display: block; border-radius: 50%; }
+  .cover .titles { position: absolute; top: 140mm; left: 0; right: 0; text-align: center; padding: 0 18mm; }
+  .cover .kicker { display: inline-block; background: #e8212b; color: #fff; letter-spacing: 3px; font-weight: 700; font-size: 10pt; text-transform: uppercase; padding: 1.6mm 6mm; border-radius: 8mm; }
+  .cover h1 { font-size: 46pt; line-height: 1.05; margin: 7mm 0 4mm; color: #1c1c1c; text-shadow: 0 0.6mm 0 rgba(255,255,255,.6); }
+  .cover .bar { width: 46mm; height: 3mm; background: #e8212b; margin: 0 auto 6mm; border-radius: 2mm; }
+  .cover .sub { font-size: 13.5pt; color: #3a3210; max-width: 135mm; margin: 0 auto; }
+  .cover .band { position: absolute; left: 0; right: 0; bottom: 0; height: 40mm; background: #1c1c1c; color: #ccc; display: flex; align-items: center; justify-content: space-between; padding: 0 20mm; font-size: 9.5pt; border-top: 2.4mm solid #e8212b; }
+  .cover .band img { height: 17mm; width: auto; }
+  .cover .band b { color: #fff; }
+  .cover .band .r { text-align: right; line-height: 1.5; }
+
+  /* front matter */
+  .front { page-break-after: always; }
+  .front h2 { font-size: 20pt; color: var(--dark); border-bottom: 3px solid var(--gold); padding-bottom: 2mm; margin-top: 0; }
+  .toc ol { list-style: none; padding: 0; margin: 4mm 0 0; counter-reset: c; }
+  .toc li { counter-increment: c; padding: 2.4mm 0; border-bottom: 1px dotted #ccc; font-size: 11.5pt; }
+  .toc li::before { content: counter(c) "."; color: var(--gold-d); font-weight: 700; display: inline-block; width: 9mm; }
+  .toc li small { display: block; margin-left: 9mm; color: var(--muted); font-size: 9pt; }
+
+  /* chapters */
+  .chapter { page-break-before: always; }
+  .chapter-num { color: var(--gold-d); font-weight: 700; letter-spacing: 2px; font-size: 9pt; text-transform: uppercase; }
+  h2.ch { font-size: 24pt; color: var(--dark); margin: 1mm 0 5mm; line-height: 1.15; border-bottom: 3px solid var(--gold); padding-bottom: 3mm; }
+  h3 { font-size: 14pt; color: var(--dark); margin: 7mm 0 2mm; page-break-after: avoid; }
+  h4 { font-size: 11pt; color: var(--gold-d); margin: 5mm 0 1mm; page-break-after: avoid; }
+  p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1.2mm; }
+
+  .ui { background: #1c1c1c; color: #fff; padding: 0.2mm 1.6mm; border-radius: 1.2mm; font-size: 0.88em; font-weight: 600; white-space: nowrap; }
+  .gold { background: var(--gold); color: var(--dark); }
+  code { font-family: Consolas, monospace; background: #eee; padding: 0 1.2mm; border-radius: 1mm; font-size: 0.92em; }
+  .pill { display: inline-block; background: #f0e7c8; color: var(--gold-d); font-size: 8pt; font-weight: 700; padding: 0.4mm 2.4mm; border-radius: 4mm; vertical-align: middle; letter-spacing: .4px; }
+
+  /* callouts */
+  .note { border-left: 1.6mm solid var(--gold); background: #f6efd6; padding: 2.5mm 4mm; margin: 4mm 0; border-radius: 1.5mm; page-break-inside: avoid; font-size: 10pt; }
+  .note b.t { display: block; color: #5a4a10; margin-bottom: 0.5mm; }
+  .note.tip { border-color: #2e8b3d; background: #e8f5ea; } .note.tip b.t { color: #1c4d24; }
+  .note.warn { border-color: #c0392b; background: #fdeaea; } .note.warn b.t { color: #6b1f17; }
+  .note.info { border-color: #3b78c3; background: #e9f1fb; } .note.info b.t { color: #1d3f6b; }
+
+  /* steps */
+  ol.steps { list-style: none; counter-reset: s; margin: 3mm 0 4mm; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 3.2mm 10mm; margin: 0; page-break-inside: avoid; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -0.3mm; width: 6.6mm; height: 6.6mm; border-radius: 50%;
+    background: var(--gold); color: var(--dark); font-weight: 800; font-size: 9.5pt; text-align: center; line-height: 6.6mm; }
+  ol.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 3.2mm; top: 6.8mm; bottom: 0.4mm; width: 0.5mm; background: #e2d29a; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.6pt; }
+  tr { page-break-inside: avoid; }
+  thead, tr:first-child { page-break-after: avoid; }
+  th { background: var(--dark); color: #fff; text-align: left; padding: 2mm 3mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .4px; }
+  td { padding: 2mm 3mm; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--dark); }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* flow strip */
+  .flow { display: flex; gap: 3mm; margin: 4mm 0 5mm; page-break-inside: avoid; }
+  .flow > div { flex: 1; border: 0.5mm solid var(--dark); border-radius: 2mm; padding: 3mm; font-size: 9pt; position: relative; background: #fff; }
+  .flow > div b { display: block; font-size: 10pt; color: var(--dark); margin-bottom: 0.5mm; }
+  .flow > div:not(:last-child)::after { content: "›"; position: absolute; right: -3.2mm; top: 50%; transform: translateY(-50%); font-size: 16pt; font-weight: 700; color: var(--gold-d); background:#fff; line-height:1; }
+  .flow > div.g { background: var(--gold); border-color: var(--gold-d); }
+
+  /* cards grid */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 3mm 0 5mm; }
+  .card { border: 0.3mm solid #e0e0e0; border-top: 1.2mm solid var(--gold); border-radius: 2mm; padding: 3mm 4mm; background: #fff; page-break-inside: avoid; }
+  .card h4 { margin: 0 0 1mm; color: var(--dark); font-size: 10.5pt; }
+  .card p, .card li { font-size: 9.4pt; margin-bottom: 1mm; }
+  .card ul { margin: 0 0 0 4mm; padding: 0; }
+
+  /* risk matrix */
+  table.matrix { width: auto; margin: 3mm 0 1mm; text-align: center; font-size: 9pt; }
+  table.matrix th, table.matrix td { width: 11mm; height: 8.5mm; border: 0.8mm solid #fff; text-align: center; font-weight: 700; padding: 0; }
+  table.matrix th { background: var(--dark); color: #fff; font-size: 8pt; text-transform: none; letter-spacing: 0; }
+  .m1 { background:#bfe3c4 !important; color:#1c4d24; } .m2 { background:#f6df8b !important; color:#5a4a10; }
+  .m3 { background:#f4b183 !important; color:#6b3410; } .m4 { background:#e57373 !important; color:#5c0f0f; }
+  .cap { font-size: 8.5pt; color: var(--muted); }
+
+  .qr td:first-child { width: 42mm; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="tri"></div>
+  <div class="logo-wrap"><img src="AccidentReportIcon.png" alt="Accident Report logo" /></div>
+  <div class="titles">
+    <span class="kicker">User Manual</span>
+    <h1>Accident Report</h1>
+    <div class="bar"></div>
+    <div class="sub">The complete guide to recording, reviewing and managing incident investigations on web and Android.</div>
+  </div>
+  <div class="band">
+    <img src="../img/logo.png" alt="SrNando Company" />
+    <div class="r"><b>Developed by SrNando Company</b><br />Fernando Gonçalves · Lisbon, Portugal<br />fernandosantosav135@gmail.com · November 2026</div>
+  </div>
+</section>
+
+<!-- ============ FRONT MATTER ============ -->
+<section class="front toc">
+  <h2>Contents</h2>
+  <ol>
+    <li>Introduction<small>What Accident Report is, who uses it, how the workflow runs</small></li>
+    <li>Getting started<small>Accessing the system, signing in, roles, demo accounts</small></li>
+    <li>Operator guide<small>Creating an investigation report step by step</small></li>
+    <li>Supervisor guide<small>Shifts, approvals, rejections, alerts and team performance</small></li>
+    <li>Administrator guide<small>Dashboard, users, employers, vehicles, reports, mitigation measures</small></li>
+    <li>Reports, exports and documents<small>PDF, Word, Excel and ZIP</small></li>
+    <li>Using the Android app<small>What is different on a phone</small></li>
+    <li>Troubleshooting and FAQ<small>Common problems and answers</small></li>
+    <li>Quick reference<small>One-page cheat sheet and glossary</small></li>
+  </ol>
+  <div class="note info" style="margin-top:10mm"><b class="t">About this manual</b>
+    Screen names, buttons and menu entries are written exactly as they appear in the application. Buttons are shown like <span class="ui">this</span>. Yellow boxes are important notes, green boxes are tips, red boxes are warnings.</div>
+</section>
+
+<!-- ============ 1 INTRO ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 1</div>
+  <h2 class="ch">Introduction</h2>
+
+  <h3>What is Accident Report?</h3>
+  <p>Accident Report is an incident-investigation management system for airside and transport operations. Investigators fill in a structured, multi-step report — who and what was involved, what happened, why, what was done about it — and attach photos and documents as evidence. Supervisors then review and approve or reject the report, and administrators get dashboards, statistics and bulk exports.</p>
+  <p>It replaces paper forms and scattered files with a single place where every report is complete, consistent and traceable.</p>
+
+  <h3>Where does it run?</h3>
+  <ul>
+    <li><b>Web</b> — any modern browser on a computer. All roles are supported, including administration.</li>
+    <li><b>Android</b> — the same application as a phone/tablet app, intended for operators and supervisors working in the field.</li>
+  </ul>
+  <p>Both versions are built from one codebase, so screens, labels and behaviour are the same.</p>
+
+  <h3>The report life-cycle</h3>
+  <div class="flow">
+    <div><b>1. Draft</b>The operator fills in the report. Progress is saved on the server.</div>
+    <div class="g"><b>2. Submitted</b>All six sections complete; the operator presses Save.</div>
+    <div><b>3. Review</b>A supervisor checks it in <i>Pending Approvals</i>.</div>
+    <div class="g"><b>4. Approved / Rejected</b>Approval stamps the PDF; rejection needs a reason.</div>
+    <div><b>5. Analysis</b>Admins see trends, scores and exports.</div>
+  </div>
+
+  <h3>Key ideas to know</h3>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Report</td><td>One investigation of one incident, identified by a report number assigned automatically.</td></tr>
+    <tr><td>Draft</td><td>An unfinished report stored on the server. Drafts can be resumed from any device.</td></tr>
+    <tr><td>Risk level</td><td>A number from 1 to 25 = severity × frequency. Higher means more serious.</td></tr>
+    <tr><td>SMS score</td><td>A running safety score per employee. Each approved report adds its risk level to the score of the people involved.</td></tr>
+    <tr><td>Mitigation measure</td><td>An action chosen to reduce the risk. The library of measures grows as people add new ones.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 GETTING STARTED ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 2</div>
+  <h2 class="ch">Getting started</h2>
+
+  <h3>Signing in</h3>
+  <ol class="steps">
+    <li>Open the application address given by your company in a browser, or start the Android app.</li>
+    <li>Type your <b>e-mail or username</b> and <b>password</b> on the login screen (<i>Log in to continue</i>).</li>
+    <li>Press <span class="ui gold">Log In</span>. You are taken straight to the screen for your role.</li>
+  </ol>
+  <div class="note"><b class="t">There is no public sign-up</b>
+    Accounts are created by your company’s administrator. If you do not have one, ask your administrator. After several failed attempts the login is temporarily blocked to protect accounts from guessing.</div>
+
+  <h3>The three kinds of account</h3>
+  <table>
+    <tr><th>Role</th><th>Code</th><th>Lands on</th><th>Can do</th></tr>
+    <tr><td>Operator</td><td>AERO</td><td>Vehicle picker</td><td>Create reports and drafts, attach evidence, see their own completed and uncompleted reports.</td></tr>
+    <tr><td>Supervisor</td><td>SUP</td><td>Shift picker (A / B / C)</td><td>Review the team’s reports, approve or reject, see team performance and critical alerts.</td></tr>
+    <tr><td>Administrator</td><td>ADMIN</td><td>Admin dashboard</td><td>Statistics, users, employers, reports, vehicles, mitigation measures, exports. <b>Web only.</b></td></tr>
+  </table>
+  <div class="note info"><b class="t">Access is checked continuously</b>
+    The system re-checks your role and status on every action. If an administrator deactivates your account, you lose access immediately — even if you are still logged in.</div>
+
+  <h3>Logging out</h3>
+  <p>Use <span class="ui">Logout</span> in the menu (operators and supervisors) or <span class="ui">Log Off</span> at the bottom of the admin sidebar. Always log out on shared computers.</p>
+
+  <h3>Try it first: the public demo</h3>
+  <p>A demo copy with <b>fictional data</b> is available so you can explore without risk. It is completely separate from any real system and resets itself every night (around 04:00 UTC).</p>
+  <table>
+    <tr><th>Role</th><th>Demo e-mail</th><th>What to try</th></tr>
+    <tr><td>Operator</td><td><code>operator@demo.invalid</code></td><td>Pick a vehicle, open drafts and completed reports, download a report as ZIP.</td></tr>
+    <tr><td>Supervisor</td><td><code>supervisor@demo.invalid</code></td><td>Open a shift, approve one pending report and reject another with a reason.</td></tr>
+    <tr><td>Admin</td><td><code>admin@demo.invalid</code></td><td>Browse statistics, users, employers, vehicles and export the database.</td></tr>
+  </table>
+  <p>All three demo accounts share one password, shown on the demo login page and available on request. Please do not type real names, plates or personal data into the demo.</p>
+</section>
+
+<!-- ============ 3 OPERATOR ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 3</div>
+  <h2 class="ch">Operator guide <span class="pill">AERO</span></h2>
+  <p>Operators create the investigation reports. A report has <b>six sections</b>. You can fill them in any order, leave and come back — each section button turns <b>green</b> once it is complete.</p>
+
+  <h3>The menu</h3>
+  <table>
+    <tr><th>Entry</th><th>What it does</th></tr>
+    <tr><td>New Reports</td><td>Back to the report checklist to start or continue a report.</td></tr>
+    <tr><td>Vehicle</td><td>Choose (or change) the vehicle the report is about.</td></tr>
+    <tr><td>Completed Reports</td><td>Your finished reports. Open one to view it or download it.</td></tr>
+    <tr><td>Uncompleted Reports</td><td>Your saved drafts. Tap one to continue editing.</td></tr>
+    <tr><td>Logout</td><td>Sign out.</td></tr>
+  </table>
+
+  <h3>Starting a report</h3>
+  <ol class="steps">
+    <li>After login you see the <b>vehicle list</b> (plate number and description). Tap the vehicle involved.</li>
+    <li>The <b>checklist</b> opens with the report number at the top and six section buttons.</li>
+    <li>Tap a section, fill it in, and go back. The button turns green when complete.</li>
+    <li>Use <span class="ui">Save Draft</span> at any time to store your progress and start a fresh report number — your draft stays in <i>Uncompleted Reports</i>.</li>
+    <li>When all six sections are green, <span class="ui gold">Save</span> appears. Press it to submit the report for review.</li>
+  </ol>
+  <div class="note tip"><b class="t">Red placeholders mean “required”</b>
+    Empty mandatory fields show red hint text such as <i>Please fill in this field</i>. Tapping an already-selected option again clears it.</div>
+
+  <h3>The six sections</h3>
+
+  <h4>1 · Summary</h4>
+  <p>Write a short description of what happened, then classify the event:</p>
+  <ul>
+    <li><b>1.1 Involved</b> — Aircraft, Vehicle (GSE), Person (fall, entrapment, etc.) or Others (then specify).</li>
+    <li><b>1.2 Nature of damage</b> — Personal, Material, Environmental or Others.</li>
+    <li><b>1.3 Is it a SIF-P event?</b> — Yes, No or Not applicable.</li>
+    <li><b>1.4 Declaration signed</b> — Yes or No.</li>
+  </ul>
+
+  <h4>2 · Investigation Details</h4>
+  <p>Three sub-screens: </p>
+  <div class="grid2">
+    <div class="card"><h4>2.1 Framing</h4>
+      <ul><li>Driver of Vehicle A: select the <b>plate</b> from your fleet, number of Falsec, company.</li>
+      <li>Driver of Vehicle B: same fields.</li>
+      <li>Incident data: <b>date</b> and <b>time</b> of occurrence and the <b>location</b> of the incident.</li></ul></div>
+    <div class="card"><h4>2.2 Description of the Damage Caused</h4>
+      <ul><li>Describe the damage to the vehicles.</li><li>Enter the <b>estimated cost</b> of the damage.</li></ul></div>
+    <div class="card"><h4>2.3 Data of the Drivers Involved</h4>
+      <ul><li><b>Driver Data A</b> and <b>Driver Data B</b>.</li>
+      <li>Choose the employer; company, employee number, function, licence categories, admission date, type of contract, valid training, working hours and shift day are shown or entered.</li></ul></div>
+  </div>
+
+  <h4>3 · Actions Developed</h4>
+  <p>Attach the evidence for the investigation. Each group has its own <span class="ui">Attach File or Photo</span> button:</p>
+  <ul>
+    <li><b>3.1</b> Copy of the documentation of those involved</li>
+    <li><b>3.2</b> Request for clarification from the operator</li>
+    <li><b>3.3</b> Internal incident notification</li>
+    <li><b>3.4</b> Photographic record</li>
+    <li><b>3.5</b> Completed Friendly Accident Report form</li>
+  </ul>
+  <p>Attached files can be <b>renamed</b> or <b>removed</b> from the list. Section <b>7 · Other Preventive Actions</b> is a free-text field on the Root Cause screen for additional measures.</p>
+  <div class="note"><b class="t">Storage limits</b>
+    Your company has a storage allowance. If it is full, new uploads are refused with a message asking for a limit increase; existing files stay available.</div>
+
+  <h4>4 · Root Cause of the Incident</h4>
+  <ol class="steps">
+    <li><b>4. Contributing factors</b> — describe the circumstances that contributed to the event.</li>
+    <li><b>5. Type of cause</b> — pick from the list.</li>
+    <li><b>Category</b> and <b>Subcategory</b> — the lists narrow down according to the type you chose. If a value is missing you can add a new one.</li>
+  </ol>
+
+  <h4>5 · Accident Characterization</h4>
+  <p>Rate the risk of the event. Choose a <b>severity</b> (1–5) and a <b>frequency</b> (1–5). The system multiplies them to get the <b>risk level</b> (1–25).</p>
+  <table class="matrix">
+    <tr><th></th><th>F1</th><th>F2</th><th>F3</th><th>F4</th><th>F5</th></tr>
+    <tr><th>S1</th><td class="m1">1</td><td class="m1">2</td><td class="m1">3</td><td class="m1">4</td><td class="m2">5</td></tr>
+    <tr><th>S2</th><td class="m1">2</td><td class="m1">4</td><td class="m2">6</td><td class="m2">8</td><td class="m2">10</td></tr>
+    <tr><th>S3</th><td class="m1">3</td><td class="m2">6</td><td class="m2">9</td><td class="m3">12</td><td class="m3">15</td></tr>
+    <tr><th>S4</th><td class="m1">4</td><td class="m2">8</td><td class="m3">12</td><td class="m3">16</td><td class="m4">20</td></tr>
+    <tr><th>S5</th><td class="m2">5</td><td class="m2">10</td><td class="m3">15</td><td class="m4">20</td><td class="m4">25</td></tr>
+  </table>
+  <p class="cap">S = severity, F = frequency. Colours are a visual guide only. Pending reports with a risk level of <b>15 or more</b> appear under <i>Critical Alerts</i> for supervisors.</p>
+  <p>Then select the <b>mitigation measures</b> taken: choose an existing one from <i>Select a measure…</i> or pick <i>➕ Create New</i> and type the new measure. You can also rate the risk <i>after</i> the actions are applied.</p>
+
+  <h4>6 · Conclusion</h4>
+  <p><b>10. Conclusion</b> — summarise the findings of the investigation in the text box.</p>
+
+  <h3>After saving</h3>
+  <p>When you press <span class="ui gold">Save</span> the report is sent for review and a <b>new report number</b> is started. Your finished report appears under <i>Completed Reports</i>, where it stays <b>Pending</b> until a supervisor decides. If it is rejected, the reason is shown to you.</p>
+  <p>To <b>continue a draft</b>, open <i>Uncompleted Reports</i> and tap it. On Android, <span class="ui">New Report</span> clears the current form and starts a blank one.</p>
+</section>
+
+<!-- ============ 4 SUPERVISOR ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 4</div>
+  <h2 class="ch">Supervisor guide <span class="pill">SUP</span></h2>
+  <p>Supervisors review the reports written by their team and decide whether each one is approved or must be redone.</p>
+
+  <h3>The menu</h3>
+  <table>
+    <tr><th>Entry</th><th>What it shows</th></tr>
+    <tr><td>New Reports</td><td>Supervisors can also create reports, like operators.</td></tr>
+    <tr><td>Shift</td><td>Choose shift <b>A</b>, <b>B</b> or <b>C</b>. Lists are filtered to that shift.</td></tr>
+    <tr><td>My Completed / Uncompleted Reports</td><td>Your own reports and drafts.</td></tr>
+    <tr><td>Team Reports</td><td>All reports from your team for the selected shift.</td></tr>
+    <tr><td>Pending Approvals</td><td>Reports waiting for your decision.</td></tr>
+    <tr><td>Team Performance</td><td>Charts of reports over time.</td></tr>
+    <tr><td>Critical Alerts</td><td>Pending reports with a risk level between 15 and 25, highlighted in red.</td></tr>
+  </table>
+
+  <h3>Approving or rejecting a report</h3>
+  <ol class="steps">
+    <li>After login, pick your <b>shift</b> (A, B or C). Try each shift if you do not see pending reports.</li>
+    <li>Open <span class="ui">Pending Approvals</span> (or <span class="ui">Critical Alerts</span> to deal with the most serious first).</li>
+    <li>Open a report to read it. Evidence can be downloaded as a ZIP.</li>
+    <li>Press <b>Approve report</b> to accept it, or <b>Reject report</b>.</li>
+    <li>If you reject, a box asks for the <b>reason</b>. It is mandatory and limited to <b>120 characters</b>.</li>
+  </ol>
+  <div class="note"><b class="t">What approval does</b>
+    The PDF of an approved report receives a stamp with <i>Validated by</i>, <i>Referenced</i> and <i>Reported by</i>. Approved reports also add their risk level to the SMS score of the people involved. The operator and the administrators see the decision immediately.</div>
+
+  <h3>Team Performance</h3>
+  <p>Shows how many reports your team produced. Choose the period (<b>7, 14 or 30 days</b>) and filter by state (<b>All</b>, <b>Approved</b> or <b>Rejected</b>). A total for the period is shown above the chart.</p>
+</section>
+
+<!-- ============ 5 ADMIN ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 5</div>
+  <h2 class="ch">Administrator guide <span class="pill">ADMIN</span></h2>
+  <div class="note warn"><b class="t">Web only</b>
+    Administrator accounts are supported on computers only. On Android, signing in as an admin shows the notice <i>“Admin is computer-only”</i> and a <span class="ui">Back to login</span> button.</div>
+
+  <p>The dashboard has a sidebar with six sections and <span class="ui">Log Off</span> at the bottom. On wide screens the sidebar stays open; on narrow ones it collapses.</p>
+
+  <h3>Statistics</h3>
+  <p>The default page. It shows headline numbers — <b>Reports</b> in the selected period, <b>Pending</b> now and <b>Critical Pending</b> — and charts:</p>
+  <ul>
+    <li>Reports by day and by state.</li>
+    <li>Reports by severity (risk-level bins).</li>
+    <li>Rejection reasons and which validators decide most.</li>
+    <li>Age of open drafts.</li>
+    <li>Top employees by SMS score, and SMS score grouped by region or other fields.</li>
+  </ul>
+  <p>Change the number of days and the grouping to focus the charts. <span class="ui">Export Database</span> in the top area downloads the entire database as an Excel workbook (one sheet per table).</p>
+
+  <h3>Users</h3>
+  <p>Create accounts, edit details, set the role (operator, supervisor, admin) and <b>deactivate</b> people who leave. Deactivation is immediate. <span class="ui">Export Table</span> downloads the visible table as Excel.</p>
+  <div class="note info"><b class="t">User limit</b>
+    Each customer has a maximum number of active users. At the limit, creating another user is refused with a message; deactivating someone frees a place.</div>
+
+  <h3>Employers</h3>
+  <p>The people involved in incidents (drivers and staff), with company, function, region and <b>SMS score</b>. Row actions include <span class="ui">Renew Validity</span>, <span class="ui">Validity History</span> (document expiry renewals with a full history) and <span class="ui">Export All Info</span> — a dossier of everything recorded for that person.</p>
+
+  <h3>Reports</h3>
+  <p>Every report of the company with its state, risk level, vehicle and validator. Open any report or export the table.</p>
+
+  <h3>Vehicles</h3>
+  <p>The fleet: plate number, label and details. Add vehicles and edit them here; these are the choices operators see on the vehicle list. Vehicle statistics show how often each is involved in incidents.</p>
+
+  <h3>Mitigation Measures</h3>
+  <p>The shared library of measures chosen in Accident Characterization. Review, rename or delete entries, and see how frequently a measure is used per employer to spot repeated problems.</p>
+</section>
+
+<!-- ============ 7 EXPORTS ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 6</div>
+  <h2 class="ch">Reports, exports and documents</h2>
+
+  <table>
+    <tr><th>Format</th><th>Where</th><th>Contents</th></tr>
+    <tr><td>PDF</td><td>Inside the report’s ZIP</td><td>The official report template filled with the data. Approved reports carry the “Validated by / Referenced / Reported by” stamp.</td></tr>
+    <tr><td>ZIP</td><td>Completed Reports → download</td><td>The PDF plus all attachments, organised in numbered folders (3.1 to 3.5).</td></tr>
+    <tr><td>Word (.docx)</td><td>Export options in the report</td><td>An editable version of the report. The app offers to share or save the file.</td></tr>
+    <tr><td>Excel (.xlsx)</td><td>Admin → Export Table / Export Database</td><td>The table you are viewing, or every table of the database (one sheet per table).</td></tr>
+  </table>
+
+  <div class="note"><b class="t">Sensitive data is removed</b>
+    The database export leaves out password hashes, tokens and other sensitive columns. Very large tables that exceed Excel’s row limit are truncated and the system tells you which ones.</div>
+  <div class="note tip"><b class="t">Tip</b>
+    Download the ZIP rather than only the PDF if you need to forward the whole case — it keeps photos and documents together with the report.</div>
+</section>
+
+<!-- ============ 8 ANDROID ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 7</div>
+  <h2 class="ch">Using the Android app</h2>
+  <ul>
+    <li>Operators and supervisors can do everything described in chapters 3 and 4 on the phone.</li>
+    <li><b>Administrators</b> must use a computer (see chapter 5).</li>
+    <li>The layout adapts to the keyboard and to the safe areas of the screen (notches and system bars), so fields stay visible while you type.</li>
+    <li><span class="ui">New Report</span> is available on the checklist on mobile to clear the current form and start fresh.</li>
+    <li>With <span class="ui">Attach File or Photo</span> you can take a photo with the camera (the app asks for camera permission the first time) or pick a document from the phone.</li>
+    <li>Drafts are stored on the server, so you can start a report on the phone and finish it on a computer.</li>
+  </ul>
+  <div class="note info"><b class="t">Internet connection needed</b>
+    Reports, drafts and uploads are stored on the server. Without a connection, the app cannot load vehicles or save. Reconnect and retry.</div>
+</section>
+
+<!-- ============ 9 FAQ ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 8</div>
+  <h2 class="ch">Troubleshooting and FAQ</h2>
+
+  <h4>I cannot log in.</h4>
+  <p>Check the e-mail/username and password (passwords are case-sensitive). After repeated failures the login is paused briefly — wait a few minutes. If your account was deactivated, ask your administrator.</p>
+
+  <h4>I was logged out suddenly.</h4>
+  <p>Your session expired or your account was deactivated. Log in again; if it still fails, contact your administrator.</p>
+
+  <h4>The <span class="ui gold">Save</span> button is missing.</h4>
+  <p>It only appears when all six sections are green. Open each section that is not green and fill in the fields marked with red hints. <span class="ui">Save Draft</span> is always available.</p>
+
+  <h4>Where did my unfinished report go?</h4>
+  <p>Open <i>Uncompleted Reports</i>. Every draft saved with <span class="ui">Save Draft</span> is kept there until you finish or delete it.</p>
+
+  <h4>My upload was refused.</h4>
+  <p>The company storage is probably full. Ask your administrator to request a larger allowance. Existing files remain accessible.</p>
+
+  <h4>I cannot create a new user.</h4>
+  <p>The company has reached its user limit. Deactivate an unused account or ask for a larger limit.</p>
+
+  <h4>I am an admin and see “Admin is computer-only”.</h4>
+  <p>Administration is not available on Android. Sign in from a computer.</p>
+
+  <h4>A supervisor rejected my report. What now?</h4>
+  <p>Open the report, read the reason, correct the data and submit again.</p>
+
+  <h4>Is my data safe?</h4>
+  <p>Passwords are stored as one-way hashes, connections use HTTPS, each customer’s data is isolated from the others, and daily backups are encrypted and stored off-site.</p>
+</section>
+
+<!-- ============ 10 QUICK REF ============ -->
+<section class="chapter">
+  <div class="chapter-num">Chapter 9</div>
+  <h2 class="ch">Quick reference</h2>
+
+  <h3>Who does what</h3>
+  <table class="qr">
+    <tr><th>Task</th><th>Where</th></tr>
+    <tr><td>Start a report</td><td>Operator → pick vehicle → checklist</td></tr>
+    <tr><td>Keep it for later</td><td><span class="ui">Save Draft</span> → Uncompleted Reports</td></tr>
+    <tr><td>Submit for review</td><td><span class="ui gold">Save</span> (all six sections green)</td></tr>
+    <tr><td>Approve / reject</td><td>Supervisor → Pending Approvals</td></tr>
+    <tr><td>Handle serious cases first</td><td>Supervisor → Critical Alerts (risk 15–25)</td></tr>
+    <tr><td>See trends</td><td>Admin → Statistics</td></tr>
+    <tr><td>Add or deactivate a user</td><td>Admin → Users</td></tr>
+    <tr><td>Add a vehicle</td><td>Admin → Vehicles</td></tr>
+    <tr><td>Export everything</td><td>Admin → <span class="ui">Export Database</span></td></tr>
+  </table>
+
+  <h3>Mini glossary</h3>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>AERO / SUP / ADMIN</td><td>Operator, supervisor and administrator roles.</td></tr>
+    <tr><td>GSE</td><td>Ground support equipment — vehicles and machinery used on the apron.</td></tr>
+    <tr><td>SIF-P</td><td>Serious injury or fatality (potential) classification asked in section 1.3.</td></tr>
+    <tr><td>Risk level</td><td>Severity (1–5) × frequency (1–5) = 1 to 25.</td></tr>
+    <tr><td>SMS score</td><td>Cumulative safety score per employee, raised by approved reports.</td></tr>
+    <tr><td>Draft</td><td>An unfinished report saved on the server.</td></tr>
+    <tr><td>Quota</td><td>Maximum users and storage allowed for your company.</td></tr>
+  </table>
+
+  <div class="note" style="margin-top:8mm"><b class="t">Need help?</b>
+    Contact SrNando Company — Fernando Gonçalves, Lisbon · <b>fernandosantosav135@gmail.com</b>. Technical details of how the system is built are in the “Tech Terms” page of the website.</div>
+</section>
+
+</body>
+</html>

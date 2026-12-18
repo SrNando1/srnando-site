@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c1c1c" />
     <link rel="stylesheet" href="index.css" />
     <title>Contact | SrNando Company</title>
   </head>
 
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-      <a href="index.html"><img src="img/logo.png" alt="SrNando Company" class="logo" /></a>
+      <a href="index.html"><img src="img/logo.png" alt="SrNando Company" class="logo" width="85" height="56" /></a>
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -24,7 +26,7 @@
       </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="content">
       <h1 class="section-title">Contact</h1>
       <p class="lead">
         Tell me about your project and I'll get back to you, usually within a
@@ -43,13 +45,13 @@
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_template" value="table" />
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" required />
+            <input type="text" id="name" name="name" autocomplete="name" required />
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required />
+            <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required />
 
             <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" />
+            <input type="text" id="subject" name="subject" autocomplete="off" />
 
             <label for="message">Message</label>
             <textarea id="message" name="message" required></textarea>
@@ -134,10 +136,10 @@
             <input type="text" id="mt-name" name="Name" autocomplete="name" required />
 
             <label for="mt-email">Email</label>
-            <input type="email" id="mt-email" name="Email" autocomplete="email" required />
+            <input type="email" id="mt-email" name="Email" autocomplete="email" spellcheck="false" required />
 
             <label for="mt-topic">What would you like to discuss?</label>
-            <textarea id="mt-topic" name="Topic" placeholder="A line or two is enough: the project, the problem, or the question."></textarea>
+            <textarea id="mt-topic" name="Topic" placeholder="A line or two is enough: the project, the problem, or the question…"></textarea>
 
             <p class="meeting-summary" id="meetingSummary" aria-live="polite">Pick a day and a time.</p>
             <button type="submit" class="btn">Send meeting request</button>
@@ -158,6 +160,7 @@
       </p>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
     <script src="meeting.js"></script>
   </body>

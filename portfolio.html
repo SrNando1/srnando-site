@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c1c1c" />
     <link rel="stylesheet" href="index.css" />
     <title>Portfolio | SrNando Company</title>
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
       <a href="index.html"
-        ><img src="img/logo.png" alt="SrNando Company" class="logo"
+        ><img src="img/logo.png" alt="SrNando Company" class="logo" width="85" height="56"
       /></a>
       <nav>
         <ul>
@@ -25,7 +27,7 @@
       </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="content">
       <h1 class="section-title">Portfolio</h1>
       <p class="lead">Selected projects I designed and built end to end.</p>
 
@@ -41,7 +43,7 @@
             CriptoRadar
           </div>
           <div class="project-body">
-            <h3>CriptoRadar — Crypto-Tracking SaaS</h3>
+            <h2>CriptoRadar — Crypto-Tracking SaaS</h2>
             <p>
               A full-stack SaaS that tracks cryptocurrency prices in real time,
               with watchlists, price alerts and an AI market-analysis feature.
@@ -76,7 +78,7 @@
             SummaryAI
           </div>
           <div class="project-body">
-            <h3>SummaryAI — AI Text Summarizer (Android)</h3>
+            <h2>SummaryAI — AI Text Summarizer (Android)</h2>
             <p>
               A native Android app that summarizes any text using AI. Pick a
               summary style (short, normal, detailed) and get the result in
@@ -110,7 +112,7 @@
             Fuel Calculator
           </div>
           <div class="project-body">
-            <h3>Aviation Fuel Calculator (iOS &amp; Android)</h3>
+            <h2>Aviation Fuel Calculator (iOS &amp; Android)</h2>
             <p>
               A cross-platform app for airline ground operations that reconciles
               aircraft fuel. It converts between pounds, gallons and litres
@@ -144,11 +146,11 @@
             Accident Report
           </div>
           <div class="project-body">
-            <h3>
+            <h2>
               <a class="card-link" href="technical.html"
                 >Accident Report — Incident Reporting System</a
               >
-            </h3>
+            </h2>
             <p>
               A complete full-stack system for workplace incident reporting,
               running on web, Android and iOS from a single codebase. Users
@@ -176,13 +178,6 @@
                 rel="noopener"
                 >View live demo →</a
               >
-              <a
-                class="project-link project-link-alt"
-                href="https://github.com/SrNando1/AccidentReport"
-                target="_blank"
-                rel="noopener"
-                >View source →</a
-              >
             </div>
             <span class="tag" style="background: #e7e7e7; color: #555"
               >Demo login: operator@demo.invalid · Demo-Accident-2026 (fictional
@@ -195,7 +190,7 @@
         <article class="project-card">
           <div class="project-thumb">More soon</div>
           <div class="project-body">
-            <h3>Your project here</h3>
+            <h2>Your project here</h2>
             <p>
               I'm currently taking on new web &amp; SaaS projects. Have
               something in mind? Let's talk about it.
@@ -216,6 +211,7 @@
       </p>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

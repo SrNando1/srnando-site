@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c1c1c" />
+    <link rel="preload" href="fonts/fraunces-700-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="index.css" />
     <title>SrNando Company | Full-Stack Web &amp; SaaS Development</title>
     <meta
@@ -11,8 +13,9 @@
     />
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-      <a href="index.html"><img src="img/logo.png" alt="SrNando Company" class="logo" /></a>
+      <a href="index.html"><img src="img/logo.png" alt="SrNando Company" class="logo" width="85" height="56" /></a>
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -27,8 +30,9 @@
       </nav>
     </header>
 
+    <main id="content">
     <section class="hero">
-      <h1>Full-Stack Web &amp; SaaS Development</h1>
+      <h1><span class="nowrap">Full-Stack</span> Web &amp; SaaS Development</h1>
       <p>
         I'm Fernando Gonçalves, founder of SrNando Company. I build complete web
         applications and SaaS products — from the React interface to
@@ -81,6 +85,7 @@
       </p>
       <a href="portfolio.html" class="btn" style="background: var(--primary); color: var(--dark); border-color: var(--primary)">See the project</a>
     </section>
+    </main>
 
     <footer>
       <p>© 2026 SrNando Company — Fernando Gonçalves. All rights reserved.</p>
@@ -90,6 +95,7 @@
       </p>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

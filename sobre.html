@@ -3,12 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c1c1c" />
     <link rel="stylesheet" href="index.css" />
     <title>About | SrNando Company</title>
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-      <a href="index.html"><img src="img/logo.png" alt="SrNando Company" class="logo" /></a>
+      <a href="index.html"><img src="img/logo.png" alt="SrNando Company" class="logo" width="85" height="56" /></a>
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -23,7 +25,7 @@
       </nav>
     </header>
 
-    <main class="container">
+    <main class="container" id="content">
       <section>
         <h1 class="section-title">About</h1>
         <div class="text-block">
@@ -64,10 +66,10 @@
       <section>
         <h2 class="section-title">Who I am</h2>
         <div class="profile-card">
-          <img src="img/Retrato Terno2.jpg" alt="Fernando Gonçalves" />
-          <h4>Fernando Gonçalves</h4>
+          <img src="img/retrato-240.jpg" alt="Fernando Gonçalves" width="120" height="120" loading="lazy" decoding="async" />
+          <h3>Fernando Gonçalves</h3>
           <p class="role">Founder &amp; Developer</p>
-          <p>Full-stack developer — React &amp; Supabase. Lisbon, Portugal.</p>
+          <p>Full-stack developer. Lisbon, Portugal.</p>
         </div>
       </section>
     </main>
@@ -80,6 +82,7 @@
       </p>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
