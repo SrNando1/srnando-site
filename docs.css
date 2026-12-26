@@ -57,6 +57,170 @@
   color: #666; /* the field sits on an off-white fill: #767676 was 4.3:1 */
 }
 
+/* ---------- landing page: hero with app icon, section spacing ---------- */
+.doc-hero-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+.doc-hero-icon {
+  flex-shrink: 0;
+  width: 240px;
+  height: 240px;
+}
+@media (max-width: 860px) {
+  .doc-hero-icon {
+    display: none;
+  }
+}
+.doc-section {
+  margin-top: 3.5rem;
+  scroll-margin-top: 1rem;
+}
+/* four benefits: two by two, never three and one */
+.doc-quad {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 600px) {
+  .doc-quad {
+    grid-template-columns: 1fr;
+  }
+}
+/* detailed feature list: name on the left, description on the right */
+.feature-who {
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+.feature-list {
+  list-style: none;
+  background: var(--light);
+  border: 1px solid #e6e6e6;
+  border-top: 4px solid var(--primary);
+  border-radius: 10px;
+}
+.feature-list li {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 0.35rem 2rem;
+  padding: 1.1rem 1.4rem;
+}
+.feature-list li + li {
+  border-top: 1px solid #eee;
+}
+.feature-list h4 {
+  font-size: 1.05rem;
+  color: var(--dark);
+}
+.feature-list p {
+  color: #555;
+  max-width: 68ch;
+}
+@media (max-width: 700px) {
+  .feature-list li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* report generation: numbered steps, stamps and signature block */
+ol.steps span {
+  color: #555;
+}
+.stamp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+.stamp-card {
+  background: var(--light);
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 1.5rem 1.4rem;
+}
+.stamp-card h4 {
+  color: var(--dark);
+  margin: 1.1rem 0 0.35rem;
+}
+.stamp-card p {
+  color: #555;
+  font-size: 0.94rem;
+}
+.stamp {
+  display: inline-block;
+  border: 3px double currentColor;
+  border-radius: 8px;
+  padding: 0.35rem 0.9rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transform: rotate(-6deg);
+}
+.stamp-pending {
+  color: #8a5300;
+}
+.stamp-rejected {
+  color: #a5281b;
+}
+.stamp-approved {
+  color: #1f6b2e;
+}
+.signature-intro {
+  color: #444;
+  margin: 1.75rem 0 0.9rem;
+  max-width: 70ch;
+}
+.signature-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  background: var(--light);
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 3rem 1.5rem 1.25rem;
+}
+.signature-block div {
+  border-top: 1px solid #555;
+  padding-top: 0.4rem;
+}
+.signature-block b {
+  display: block;
+  color: var(--dark);
+}
+.signature-block span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+@media (max-width: 600px) {
+  .signature-block {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.made-to-measure {
+  margin: 0 0 3rem;
+  padding: 1.4rem 1.6rem;
+  font-size: var(--text-lead);
+}
+.made-to-measure strong {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  color: var(--dark);
+  margin-bottom: 0.4rem;
+}
+
+/* product screenshot in the hero */
+.doc-hero-shot {
+  width: min(440px, 40%);
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #444;
+}
+@media (max-width: 860px) {
+  .doc-hero-shot {
+    display: none;
+  }
+}
+
 /* ---------- stat strip ---------- */
 .stat-strip {
   display: grid;

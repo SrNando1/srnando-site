@@ -33,7 +33,7 @@
 
       <div class="projects-grid">
         <!-- CriptoRadar (real project) -->
-        <article class="project-card">
+        <article class="project-card is-link">
           <div
             class="project-thumb"
             style="
@@ -43,7 +43,11 @@
             CriptoRadar
           </div>
           <div class="project-body">
-            <h2>CriptoRadar — Crypto-Tracking SaaS</h2>
+            <h2>
+              <a class="card-link" href="criptoradar.html"
+                >CriptoRadar — Crypto-Tracking SaaS</a
+              >
+            </h2>
             <p>
               A full-stack SaaS that tracks cryptocurrency prices in real time,
               with watchlists, price alerts and an AI market-analysis feature.
@@ -59,26 +63,39 @@
               <span class="tag">Edge Functions</span>
               <span class="tag">LLM / AI</span>
             </div>
-            <a
-              class="project-link"
-              href="https://cripto-radar.vercel.app"
-              target="_blank"
-              rel="noopener"
-              >View live app →</a
-            >
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+              <a class="project-link" href="criptoradar.html"
+                >View project details →</a
+              >
+              <a
+                class="project-link project-link-alt"
+                href="https://cripto-radar.vercel.app"
+                target="_blank"
+                rel="noopener"
+                >View live app →</a
+              >
+            </div>
           </div>
         </article>
 
         <!-- SummaryAI (real project) -->
-        <article class="project-card">
+        <article class="project-card is-link">
           <div
-            class="project-thumb"
-            style="background-image: url(&quot;img/summaryai.png&quot;)"
+            class="project-thumb project-thumb-logo"
+            style="
+              background-image: url(&quot;img/summaryai-logo.png&quot;);
+              background-color: #f2f7ff;
+              color: #1a3fa8;
+            "
           >
             SummaryAI
           </div>
           <div class="project-body">
-            <h2>SummaryAI — AI Text Summarizer (Android)</h2>
+            <h2>
+              <a class="card-link" href="summaryai.html"
+                >SummaryAI — AI Text Summarizer (Android)</a
+              >
+            </h2>
             <p>
               A native Android app that summarizes any text using AI. Pick a
               summary style (short, normal, detailed) and get the result in
@@ -98,21 +115,31 @@
             <span class="tag" style="background: #e7e7e7; color: #555"
               >Android app · demo available on request</span
             >
+            <div style="margin-top: 0.8rem">
+              <a class="project-link" href="summaryai.html"
+                >View project details →</a
+              >
+            </div>
           </div>
         </article>
 
         <!-- Fuel Calculator (real project) -->
-        <article class="project-card">
+        <article class="project-card is-link">
           <div
-            class="project-thumb"
+            class="project-thumb project-thumb-logo"
             style="
-              background-image: url(&quot;img/fuelcalc.png&quot;);
+              background-image: url(&quot;img/fuelcalc-logo.png&quot;);
+              background-color: #000;
             "
           >
             Fuel Calculator
           </div>
           <div class="project-body">
-            <h2>Aviation Fuel Calculator (iOS &amp; Android)</h2>
+            <h2>
+              <a class="card-link" href="fuelcalculator.html"
+                >Aviation Fuel Calculator (iOS &amp; Android)</a
+              >
+            </h2>
             <p>
               A cross-platform app for airline ground operations that reconciles
               aircraft fuel. It converts between pounds, gallons and litres
@@ -132,6 +159,11 @@
             <span class="tag" style="background: #e7e7e7; color: #555"
               >Mobile app · demo available on request</span
             >
+            <div style="margin-top: 0.8rem">
+              <a class="project-link" href="fuelcalculator.html"
+                >View project details →</a
+              >
+            </div>
           </div>
         </article>
 
@@ -152,20 +184,15 @@
               >
             </h2>
             <p>
-              A complete full-stack system for workplace incident reporting,
-              running on web, Android and iOS from a single codebase. Users
-              authenticate (JWT), create detailed reports with vehicles,
-              employers, photo/document uploads and root-cause analysis, save
-              drafts, view statistics, and export finished reports to DOCX/PDF.
-              Backed by a Node/Express REST API and a MySQL database.
+              Internal software for a company in the aviation sector, on Android
+              and web. The team records incidents with photos and documents,
+              supervisors approve them, and management follows safety trends.
             </p>
             <div class="tags">
-              <span class="tag">React Native</span>
-              <span class="tag">Expo</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Express</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">JWT Auth</span>
+              <span class="tag">Internal software</span>
+              <span class="tag">Aviation</span>
+              <span class="tag">Android</span>
+              <span class="tag">Web</span>
             </div>
             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
               <a class="project-link" href="technical.html"
@@ -182,6 +209,52 @@
             <span class="tag" style="background: #e7e7e7; color: #555"
               >Demo login: operator@demo.invalid · Demo-Accident-2026 (fictional
               data, reset nightly)</span
+            >
+          </div>
+        </article>
+
+        <!-- Plane Insane (real project) -->
+        <article class="project-card is-link">
+          <div
+            class="project-thumb"
+            style="background-image: url(&quot;img/planeinsane.png&quot;)"
+          >
+            Plane Insane
+          </div>
+          <div class="project-body">
+            <h2>
+              <a class="card-link" href="planeinsane.html"
+                >Plane Insane — The One-Finger Flying Game (Android)</a
+              >
+            </h2>
+            <p>
+              A fast, chaotic arcade game for Android, played with a single
+              finger. Hold the screen to keep the engine running, slide up and
+              down to choose your altitude, and let go to watch the plane drop
+              like a rock. Weave between buildings and storm clouds while the
+              speed keeps climbing, dodge pigeons and surprise obstacles, and
+              enjoy the crashes — there are four different ones. Collect coins
+              to unlock new planes, and try to beat your own record.
+            </p>
+            <p>
+              Inspired by the world of aviation: the aircraft are modelled on
+              real airplanes, in both name and look, and every other element of
+              the game is based on a real-world counterpart, with its real
+              name and a faithful look.
+            </p>
+            <div class="tags">
+              <span class="tag">Android game</span>
+              <span class="tag">Arcade</span>
+              <span class="tag">One-finger control</span>
+              <span class="tag">Hand-drawn art</span>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+              <a class="project-link" href="planeinsane.html"
+                >View the game page →</a
+              >
+            </div>
+            <span class="tag" style="background: #e7e7e7; color: #555"
+              >Android game · Google Play release in preparation</span
             >
           </div>
         </article>

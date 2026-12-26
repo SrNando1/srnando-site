@@ -849,3 +849,15 @@ footer a {
   background: var(--primary);
   color: var(--dark);
 }
+
+/* Project card banner that shows the app logo instead of a screenshot */
+.project-thumb.project-thumb-logo {
+  background-size: auto 66%;
+  background-position: center 10px;
+  background-repeat: no-repeat;
+  box-shadow: none;
+  text-shadow: none;
+  align-items: flex-end;
+  padding-bottom: 0.6rem;
+  font-size: 1.15rem;
+}

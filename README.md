@@ -16,6 +16,7 @@ The website of **SrNando Company**, the independent web and SaaS studio of Ferna
 | Get a Quote | `budget.html` | Project request form (project type, features, timeframe, details) |
 | Suggestions | `suggestions.html` | Form for new project ideas and feature requests |
 | Community | `community.html` | Telegram community for each project |
+| Plane Insane | `planeinsane.html` | Game landing page. Visitors send ideas (name + description) by email; to show one on the idea wall, use `node tools/ideas.js add "Name" "Idea"` (also `list` and `remove <n>`), then deploy. Reviews work the same way with `node tools/reviews.js add "Name" 5 "Text"` |
 
 ## Featured projects
 

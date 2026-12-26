@@ -1,0 +1,614 @@
+/* ============================================================
+   Plane Insane landing page — extends index.css.
+   Palette taken from the game: storm teal, lightning yellow, plane red.
+   ============================================================ */
+.pi {
+  --pi-teal: #2e6f77;
+  --pi-deep: #173a3f;
+  --pi-night: #0f2a2e;
+  --pi-yellow: #f6d04d;
+  --pi-red: #d7191f;
+}
+
+/* shared bits that docs.css also defines (not loaded here) */
+.pi .eyebrow {
+  display: inline-block;
+  color: var(--pi-yellow);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.pi .btn-gold {
+  background: var(--pi-yellow);
+  color: var(--dark);
+  border-color: var(--pi-yellow);
+}
+.pi .btn-gold:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--dark);
+}
+.pi .btn-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- hero ---------- */
+.pi-hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--light);
+  padding: 4.5rem 2rem 4rem;
+  border-bottom: 4px solid var(--pi-yellow);
+  background:
+    repeating-linear-gradient(
+      105deg,
+      rgba(159, 211, 220, 0.12) 0 2px,
+      transparent 2px 46px
+    ),
+    linear-gradient(160deg, var(--pi-teal) 0%, var(--pi-deep) 70%, var(--pi-night) 100%);
+}
+.pi-hero::after {
+  /* a strip of green ground, like the game */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: #5aa94a;
+}
+.pi-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 3rem;
+  align-items: center;
+}
+.pi-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 2rem + 4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--pi-yellow);
+  text-shadow: 0 4px 0 var(--pi-night), 0 0 28px rgba(15, 42, 46, 0.6);
+  margin-bottom: 1rem;
+}
+.pi-tagline {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--light);
+  margin-bottom: 0.9rem;
+}
+.pi-hero-copy p {
+  max-width: 56ch;
+  color: #dcecee;
+  font-size: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+.pi-hero-copy .pi-tagline {
+  color: var(--light);
+  font-size: 1.35rem;
+}
+.pi-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+.pi-badge {
+  font-size: var(--text-small);
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  color: var(--light);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 42, 46, 0.45);
+}
+.pi-badge-soon {
+  background: var(--pi-yellow);
+  border-color: var(--pi-yellow);
+  color: var(--dark);
+}
+.pi-hero-art {
+  display: flex;
+  justify-content: center;
+}
+.pi-icon {
+  width: min(100%, 300px);
+  height: auto;
+  border-radius: 22%;
+  border: 4px solid var(--pi-night);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transform: rotate(-4deg);
+}
+.pi .btn-outline:focus-visible,
+.pi .btn-gold:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- video + how to play ---------- */
+.pi-watch {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+.pi-phone {
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+  background: var(--pi-night);
+  border-radius: 34px;
+  padding: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.25);
+}
+.pi-phone video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 944;
+  border-radius: 24px;
+  background: var(--pi-deep);
+}
+.pi-steps {
+  list-style: none;
+  display: grid;
+  gap: 1.1rem;
+}
+.pi-steps li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--light);
+  border: 1px solid #e6e6e6;
+  border-left: 4px solid var(--pi-teal);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+.pi-step-n {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--pi-teal);
+  color: #fff;
+  font-weight: 700;
+}
+.pi-steps h3 {
+  font-size: var(--text-heading);
+  color: var(--dark);
+  margin-bottom: 0.2rem;
+}
+.pi-steps p {
+  color: var(--muted);
+}
+
+/* ---------- facts ---------- */
+.pi-facts-wrap {
+  padding-top: 0;
+  padding-bottom: 1rem;
+}
+.pi .stat {
+  border-top-color: var(--pi-teal);
+}
+.pi .stat strong {
+  color: var(--pi-teal);
+}
+
+/* ---------- features ---------- */
+.pi-features .service-card {
+  border-top: 4px solid var(--pi-yellow);
+}
+
+/* ---------- screenshots ---------- */
+.pi-shots {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 1.25rem;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.pi-shots li {
+  flex: none;
+  width: 220px;
+  scroll-snap-align: start;
+  text-align: center;
+}
+.pi-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 944;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 5px solid var(--pi-night);
+  background: var(--pi-deep);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+.pi-shots span {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: #444;
+}
+.pi-shots:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- inspired by aviation ---------- */
+.pi-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  background: linear-gradient(160deg, var(--pi-teal), var(--pi-deep));
+  border-radius: 16px;
+  padding: 2.5rem;
+  color: var(--light);
+}
+.pi-split .section-title {
+  color: var(--pi-yellow);
+}
+.pi-split .lead,
+.pi-note {
+  color: #dcecee;
+}
+.pi-note {
+  max-width: 62ch;
+}
+.pi-planes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.pi-planes figure {
+  text-align: center;
+}
+.pi-planes img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 944;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 4px solid var(--pi-night);
+}
+.pi-planes figcaption {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+/* ---------- future ideas ---------- */
+.pi-roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.pi-idea {
+  background: var(--light);
+  border: 1px solid #e6e6e6;
+  border-top: 4px dashed var(--pi-teal);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+.pi-idea-wide {
+  grid-column: 1 / -1;
+}
+.pi-idea-tag {
+  display: inline-block;
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1d4a50;
+  background: #dcecee;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.7rem;
+}
+.pi-idea h3 {
+  font-size: var(--text-heading);
+  color: var(--dark);
+  margin-bottom: 0.5rem;
+}
+.pi-idea p {
+  color: var(--muted);
+}
+.pi-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.pi-chips li {
+  background: #fdf3c4;
+  color: #5a4600;
+  font-size: var(--text-small);
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+.pi-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.pi-modes > div {
+  background: #f1f7f8;
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+.pi-modes h4 {
+  color: var(--pi-teal);
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- community ideas ---------- */
+.pi-ideas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.pi-ideas-grid .form-card {
+  max-width: none;
+  border-top: 4px solid var(--pi-yellow);
+}
+.pi-honey {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px !important;
+  height: 1px;
+  opacity: 0;
+}
+.pi-count {
+  text-align: right;
+  font-size: var(--text-small);
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.pi-fineprint {
+  font-size: var(--text-small);
+  color: var(--muted);
+  margin-top: 0.75rem;
+}
+.pi-status {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.pi-status.is-ok {
+  color: #1d6b3a;
+}
+.pi-status.is-error {
+  color: #a31d1d;
+}
+.pi-wall-title {
+  font-size: var(--text-heading);
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+.pi-wall {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  max-height: 34rem;
+  overflow-y: auto;
+  padding: 0.25rem;
+}
+.pi-wall-item {
+  background: #fff8dc;
+  border: 2px solid #f3dc8a;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem 1rem;
+  box-shadow: 0 4px 14px rgba(205, 160, 30, 0.15);
+}
+.pi-wall-text {
+  color: #3b3b3b;
+  font-size: 1.05rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  padding-bottom: 1rem;
+}
+.pi-wall-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f0e0a0;
+}
+.pi-wall-name {
+  color: #7a3b12;
+  font-size: 1.05rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pi-wall-date {
+  flex: none;
+  font-size: var(--text-small);
+  color: #8a4a1c;
+}
+.pi-wall-empty {
+  color: var(--muted);
+  border: 2px dashed #cfd9db;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .pi-ideas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- reviews ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.pi-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.pi-rating-big {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--dark);
+}
+.pi-rating-count {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.pi-stars {
+  color: #d19a00;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+.pi-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+.pi-rate {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.pi-rate legend {
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 0.4rem;
+  padding: 0;
+}
+.pi-rate-stars {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+.pi-rate-stars input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pi .form-card .pi-rate-stars label {
+  margin: 0;
+  padding: 0 0.1rem;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: #c9c9c9;
+  cursor: pointer;
+}
+.pi-rate-stars label::before {
+  content: "★";
+}
+.pi-rate-stars input:checked ~ label,
+.pi-rate-stars label:hover,
+.pi-rate-stars label:hover ~ label {
+  color: #f0b400;
+}
+.pi-rate-stars input:focus-visible + label {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- tester steps ---------- */
+.pi-tester {
+  margin-top: 1.5rem;
+}
+.pi-tester .btn {
+  margin-top: 0.75rem;
+}
+
+/* ---------- tech tags ---------- */
+.pi-tags {
+  margin-top: 0.5rem;
+}
+.pi .tag {
+  background: #dcecee;
+  color: #1d4a50;
+}
+
+/* ---------- call to action ---------- */
+.pi-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--dark);
+  color: var(--light);
+  border-radius: 16px;
+  border-left: 8px solid var(--pi-yellow);
+  padding: 2rem 2.25rem;
+}
+.pi-cta h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  color: var(--pi-yellow);
+  margin-bottom: 0.4rem;
+}
+.pi-cta p {
+  max-width: 56ch;
+  color: #d8d8d8;
+}
+.pi-more {
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .pi-hero-inner,
+  .pi-watch,
+  .pi-split {
+    grid-template-columns: 1fr;
+  }
+  .pi-hero-art {
+    order: -1;
+    justify-content: flex-start;
+  }
+  .pi-icon {
+    width: 140px;
+  }
+  .pi-hero {
+    padding: 3rem 1.25rem 3rem;
+  }
+  .pi-split {
+    padding: 1.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pi-icon {
+    transform: none;
+  }
+}
